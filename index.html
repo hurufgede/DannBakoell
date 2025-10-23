@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DannBakoell | Kediri</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg-color:#f7f8fa;
+            --text-color:#1c1c1e;
+            --card-bg:#fff;
+            --muted:#6b7280;
+            --accent-blue:#007bff;
+            --price-blue:#0b84ff;
+            --label-green:#28a745;
+            --label-blue:#0d6efd;
+            --label-olive:#2ecc71;
+            --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+        }
+        [data-theme="dark"]{
+            --bg-color:#0f1115;
+            --text-color:#e5e7eb;
+            --card-bg:#121318;
+            --muted:#9ca3af;
+            --accent-blue:#0dcaf0;
+            --price-blue:#4fb3ff;
+            --label-green:#2ecc71;
+            --label-blue:#3aa0ff;
+            --label-olive:#7ee3a6;
+            --shadow: 0 6px 30px rgba(0,0,0,0.6);
+        }
+
+        *{box-sizing:border-box;font-family:"Poppins",sans-serif;margin:0;padding:0}
+        body{
+            background:var(--bg-color);
+            color:var(--text-color);
+            transition:background .25s,color .25s;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        .container{max-width:1200px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+        header.site-header{position:sticky;top:0;z-index:40;background:var(--card-bg);padding:14px 20px;border-bottom:1px solid rgba(0,0,0,0.04);display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+        .logo{font-weight:700;font-size:1.1rem;color:var(--text-color);cursor:pointer}
+        .header-actions{display:flex;align-items:center;gap:12px}
+
+        .icon-btn{background:transparent;border:none;color:var(--text-color);width:44px;height:44px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s, color .15s}
+        .icon-btn:hover{transform:scale(1.07);color:gray}
+        .cart-badge{position:relative}
+        .cart-badge .cart-count{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;font-size:12px;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.15)}
+
+        aside.filters{background:var(--card-bg);border-radius:12px;padding:18px;box-shadow:var(--shadow);height:fit-content;position:sticky;top:80px}
+        .filters h4{font-size:0.95rem;margin-bottom:10px}
+        .filter-group{margin-bottom:18px;border-bottom:1px solid rgba(0,0,0,0.06);padding-bottom:12px}
+        .radio-row{display:flex;flex-direction:column;gap:8px;font-size:0.95rem;color:var(--text-color)}
+        .radio-row label{display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--text-color)}
+        .radio-row input{accent-color:var(--accent-blue)}
+
+        .products-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+        .products-head h2{font-size:1.6rem}
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+
+        .card{
+            background:var(--card-bg);
+            border-radius:12px;
+            overflow:hidden;
+            box-shadow:var(--shadow);
+            transition:transform .18s,box-shadow .18s;
+            cursor:pointer;
+            position:relative;
+            display:flex;
+            flex-direction:column;
+        }
+        .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.15)}
+        .card .img-wrap{height:220px;background:linear-gradient(180deg,rgba(0,0,0,0.03),transparent);display:flex;align-items:center;justify-content:center}
+        .card img{width:100%;height:220px;object-fit:cover;display:block}
+
+        .badge-left{position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:8px;font-weight:600;font-size:0.8rem;color:#fff;box-shadow:0 6px 14px rgba(2,6,23,0.08)}
+        .badge-right{position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:8px;font-weight:600;font-size:0.8rem;color:#fff;box-shadow:0 6px 14px rgba(2,6,23,0.08)}
+        .badge-unggulan{background:var(--label-green)}
+        .badge-baru{background:var(--label-blue)}
+        .badge-bekas{background:var(--label-olive)}
+
+        .card-body{padding:14px 16px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+        .card h3{font-size:1.05rem;margin:0;color:var(--text-color)}
+        .meta{color:var(--muted);font-size:0.9rem}
+        .price{font-size:1.45rem;font-weight:700;color:var(--price-blue);margin-top:6px}
+
+        .meta-bottom{margin-top:auto;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:0.9rem}
+        .buy-row{display:flex;gap:10px;align-items:center;margin-top:8px}
+        .btn-buy{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:8px 12px;border-radius:10px;color:var(--text-color);cursor:pointer}
+        .btn-buy:hover{transform:translateY(-3px)}
+
+        footer{margin-top:32px;text-align:center;color:var(--muted);padding-bottom:30px}
+
+        .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;z-index:80}
+        .modal{background:var(--card-bg);width:92%;max-width:800px;border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+        .detail-grid{display:flex;gap:18px}
+        .detail-grid img{width:48%;height:auto;border-radius:10px;object-fit:cover}
+        .detail-info{width:52%;display:flex;flex-direction:column}
+        .detail-info .price{font-size:1.5rem}
+        .detail-actions{display:flex;gap:10px;margin-top:12px}
+
+        .cart-list{max-height:60vh;overflow:auto;margin:10px 0;display:flex;flex-direction:column;gap:10px}
+        .cart-item{display:flex;gap:12px;align-items:center;border-radius:10px;padding:8px;background:rgba(0,0,0,0.02)}
+        .cart-item img{width:70px;height:70px;border-radius:8px;object-fit:cover}
+        .cart-item .ci-right{display:flex;flex-direction:column}
+        .muted-small{font-size:0.9rem;color:var(--muted)}
+
+        @media (max-width:980px){
+            .container{grid-template-columns:1fr; padding:12px}
+            aside.filters{position:relative;top:0}
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <header class="site-header">
+        <div class="logo" onclick="scrollToTop()">DannBakoell</div>
+        <div class="header-actions">
+            <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle Tema">
+                <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                </svg>
+            </button>
+
+            <button class="icon-btn cart-badge" id="cartBtn" aria-label="Buka Keranjang" title="Keranjang">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 6h15l-1.5 9h-12z"></path>
+                    <circle cx="9" cy="20" r="1"></circle>
+                    <circle cx="19" cy="20" r="1"></circle>
+                </svg>
+                <div class="cart-count" id="cartCount">0</div>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <aside class="filters" id="filters">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <h3 style="margin:0">Filter</h3>
+                <button id="resetFilters" style="background:transparent;border:none;color:var(--accent-blue);cursor:pointer">Reset</button>
+            </div>
+
+            <div class="filter-group">
+                <h4>Merek</h4>
+                <div class="radio-row" id="brandFilter">
+                    <label><input type="radio" name="brand" value="all" checked> Semua Merek</label>
+                    <label><input type="radio" name="brand" value="Apple"> Apple</label>
+                    <label><input type="radio" name="brand" value="Samsung"> Samsung</label>
+                    <label><input type="radio" name="brand" value="Xiaomi"> Xiaomi</label>
+                    <label><input type="radio" name="brand" value="OPPO"> OPPO</label>
+                    <label><input type="radio" name="brand" value="Realme"> Realme</label>
+                    <label><input type="radio" name="brand" value="Vivo"> Vivo</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Kondisi</h4>
+                <div class="radio-row" id="conditionFilter">
+                    <label><input type="radio" name="condition" value="all" checked> Semua Kondisi</label>
+                    <label><input type="radio" name="condition" value="Baru"> Baru</label>
+                    <label><input type="radio" name="condition" value="Bekas"> Bekas</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Kapasitas</h4>
+                <div class="radio-row" id="capacityFilter">
+                    <label><input type="radio" name="capacity" value="all" checked> Semua Kapasitas</label>
+                    <label><input type="radio" name="capacity" value="64GB"> 64GB</label>
+                    <label><input type="radio" name="capacity" value="128GB"> 128GB</label>
+                    <label><input type="radio" name="capacity" value="256GB"> 256GB</label>
+                </div>
+            </div>
+        </aside>
+
+        <section>
+            <div class="products-head">
+                <h2>Semua Produk <span id="countProducts" style="color:var(--muted);font-weight:500;font-size:0.95rem"></span></h2>
+            </div>
+
+            <div class="grid" id="products"></div>
+
+            <footer>
+                <p>© DannInfo </p>
+            </footer>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="productModal">
+        <div class="modal">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <h3 id="modalTitle" style="margin:0">Detail Produk</h3>
+                <button class="icon-btn" id="closeDetail" title="Tutup">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M18 6L6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="detail-grid">
+                <img id="modalImg" src="" alt="produk" />
+                <div class="detail-info">
+                    <div style="display:flex;justify-content:space-between;align-items:start">
+                        <div>
+                            <h3 id="modalName" style="margin-bottom:6px"></h3>
+                            <div class="muted-small" id="modalMeta"></div>
+                        </div>
+                        <div style="text-align:right">
+                            <div class="price" id="modalPrice"></div>
+                        </div>
+                    </div>
+
+                    <p style="margin-top:12px;color:var(--muted)" id="modalDesc"></p>
+
+                    <div class="detail-actions">
+                        <button class="btn-buy" id="addFromDetail">Tambah ke Keranjang</button>
+                        <button class="btn-buy" id="closeDetail2">Tutup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="cartModal">
+        <div class="modal">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+                <h3 style="margin:0">Keranjang Belanja</h3>
+                <button class="icon-btn" id="closeCart" title="Tutup">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M18 6L6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="cart-list" id="cartItems"></div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+                <div class="muted-small">Total</div>
+                <div style="font-weight:700" id="cartTotal">Rp 0</div>
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
+                <button class="btn-buy" id="checkoutBtn">Checkout</button>
+                <button class="btn-buy" id="closeCart2">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const productsData = [
+            { id:1, brand:'Apple', name:'Apple iPad Mini 2', price:500000, img:'Assets/IpadM2.jpg', meta:'64GB • 3GB', location:'Kediri', shop:'DannBakoell', label:'Unggulan', condition:'Bekas', capacity:'64GB' },
+            { id:2, brand:'Xiaomi', name:'Xiaomi Redmi Note 9', price:800000, img:'Assets/R9.jpg', meta:'64GB • 4GB', location:'Kediri', shop:'DannBakoell', condition:'Bekas', capacity:'64GB' }
+        ];
+
+        let state = {
+            brand: 'all',
+            condition: 'all',
+            capacity: 'all',
+            cart: [],
+            theme: 'light',
+            selectedProduct: null
+        };
+
+        const productsEl = document.getElementById('products');
+        const countProductsEl = document.getElementById('countProducts');
+        const cartCountEl = document.getElementById('cartCount');
+        const cartItemsEl = document.getElementById('cartItems');
+        const cartTotalEl = document.getElementById('cartTotal');
+
+        function applyFilters(list){
+            return list.filter(p=>{
+                if(state.brand !== 'all' && p.brand !== state.brand) return false;
+                if(state.condition !== 'all' && p.condition !== state.condition) return false;
+                if(state.capacity !== 'all' && p.capacity !== state.capacity) return false;
+                return true;
+            });
+        }
+
+        function renderProducts(){
+            const filtered = applyFilters(productsData);
+            countProductsEl.textContent = `(${filtered.length})`;
+            productsEl.innerHTML = filtered.map(p=>`
+                <div class="card" data-id="${p.id}" onclick="openDetail(${p.id})">
+                    ${p.label ? `<div class="badge-left badge-unggulan">${p.label}</div>` : ''}
+                    ${p.label2 ? `<div class="badge-right badge-baru">${p.label2}</div>` : (p.label === 'Bekas' ? `<div class="badge-right badge-bekas">Bekas</div>` : '')}
+                    <div class="img-wrap"><img src="${p.img}" alt="${escapeHtml(p.name)}"></div>
+                    <div class="card-body">
+                        <h3>${p.name}</h3>
+                        <div class="meta">${p.meta}</div>
+                        <div class="price">Rp ${numberWithCommas(p.price)}</div>
+                        <div class="meta-bottom">
+                            <div class="muted-small">📍 ${p.location}</div>
+                            <div class="muted-small">${p.shop}</div>
+                        </div>
+                        <div class="buy-row">
+                            <button class="btn-buy" onclick="event.stopPropagation(); addToCart(${p.id})">Beli Sekarang</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function numberWithCommas(x){ return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+        function escapeHtml(s){ return s.replaceAll('"','&quot;').replaceAll("'",'&#39;') }
+
+        document.querySelectorAll('#brandFilter input[name="brand"]').forEach(r=>{
+            r.addEventListener('change', e=>{
+                state.brand = e.target.value;
+                renderProducts();
+            });
+        });
+        document.querySelectorAll('#conditionFilter input[name="condition"]').forEach(r=>{
+            r.addEventListener('change', e=>{
+                state.condition = e.target.value;
+                renderProducts();
+            });
+        });
+        document.querySelectorAll('#capacityFilter input[name="capacity"]').forEach(r=>{
+            r.addEventListener('change', e=>{
+                state.capacity = e.target.value;
+                renderProducts();
+            });
+        });
+        document.getElementById('resetFilters').addEventListener('click', ()=>{
+            document.querySelectorAll('#filters input').forEach(i=> i.checked = false);
+            document.querySelector('#brandFilter input[value="all"]').checked = true;
+            document.querySelector('#conditionFilter input[value="all"]').checked = true;
+            document.querySelector('#capacityFilter input[value="all"]').checked = true;
+            state.brand='all'; state.condition='all'; state.capacity='all';
+            renderProducts();
+        });
+
+        const productModal = document.getElementById('productModal');
+        const cartModal = document.getElementById('cartModal');
+
+        function openDetail(id){
+            const p = productsData.find(x=>x.id===id);
+            if(!p) return;
+            state.selectedProduct = p.id;
+            document.getElementById('modalImg').src = p.img;
+            document.getElementById('modalName').textContent = p.name;
+            document.getElementById('modalMeta').textContent = p.meta + ' • ' + p.shop;
+            document.getElementById('modalPrice').textContent = 'Rp ' + numberWithCommas(p.price);
+            document.getElementById('modalDesc').textContent = `Lokasi: ${p.location}. Kondisi: ${p.condition}. Kapasitas: ${p.capacity}.`;
+            productModal.style.display = 'flex';
+        }
+        document.getElementById('closeDetail').addEventListener('click', ()=> productModal.style.display='none');
+        document.getElementById('closeDetail2').addEventListener('click', ()=> productModal.style.display='none');
+
+        function addToCart(id){
+            const p = productsData.find(x=>x.id===id);
+            if(!p) return;
+            state.cart.push({ ...p });
+            updateCartUI();
+            document.getElementById('cartBtn').animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:160});
+        }
+        function updateCartUI(){
+            cartCountEl.textContent = state.cart.length;
+            cartItemsEl.innerHTML = state.cart.map((it, idx) => `
+                <div class="cart-item">
+                    <img src="${it.img}" alt="${escapeHtml(it.name)}">
+                    <div class="ci-right">
+                        <div style="display:flex;gap:10px;align-items:center">
+                            <div style="font-weight:600">${it.name}</div>
+                            <button style="background:transparent;border:none;color:var(--muted);cursor:pointer" onclick="removeFromCart(${idx})" title="Hapus">hapus</button>
+                        </div>
+                        <div class="muted-small">Rp ${numberWithCommas(it.price)}</div>
+                    </div>
+                </div>
+            `).join('');
+            const total = state.cart.reduce((s,i)=>s+i.price,0);
+            cartTotalEl.textContent = 'Rp ' + numberWithCommas(total);
+        }
+        function removeFromCart(index){
+            state.cart.splice(index,1);
+            updateCartUI();
+        }
+
+        document.getElementById('cartBtn').addEventListener('click', ()=> cartModal.style.display = 'flex');
+        document.getElementById('closeCart').addEventListener('click', ()=> cartModal.style.display = 'none');
+        document.getElementById('closeCart2').addEventListener('click', ()=> cartModal.style.display = 'none');
+        document.getElementById('checkoutBtn').addEventListener('click', ()=> {
+            window.open('https://wa.me/6285717681598', '_blank');
+        });
+
+        document.getElementById('addFromDetail').addEventListener('click', ()=>{
+            if(state.selectedProduct) addToCart(state.selectedProduct);
+            productModal.style.display = 'none';
+            cartModal.style.display = 'flex';
+        });
+
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        function updateThemeIcon(){
+            if(document.body.getAttribute('data-theme') === 'dark'){
+                themeIcon.innerHTML = '<circle cx="12" cy="12" r="3" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+            } else {
+                themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>';
+            }
+        }
+        themeBtn.addEventListener('click', ()=>{
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            updateThemeIcon();
+        });
+        updateThemeIcon();
+
+        renderProducts();
+        updateCartUI();
+
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop=>{
+            backdrop.addEventListener('click', (e)=>{
+                if(e.target === backdrop) backdrop.style.display = 'none';
+            });
+        });
+
+        function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}) }
+
+        window.openDetail = openDetail;
+        window.addToCart = addToCart;
+    </script>
+</body>
+</html>
